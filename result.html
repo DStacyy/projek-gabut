@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Rekomendasi Motor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-box {
+            max-width: 700px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.07);
+        }
+
+        .title {
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .motor-type {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    
+
+    <!-- RESULT BOX -->
+    <div class="container d-flex justify-content-center">
+        <div class="result-box">
+            <h2 class="text-center mb-4 title">Hasil Rekomendasi Motor</h2>
+
+            <p class="motor-type text-center" id="recommendation"></p>
+
+            <hr>
+
+            <h5>Penjelasan:</h5>
+            <p id="description"></p>
+
+            <div class="text-center mt-4">
+                <a href="finder.html" class="btn btn-secondary">Ulangi Kuis</a>
+                <a href="motor-list.html" class="btn btn-primary">Lihat Motor</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ambil parameter jawaban dari URL
+        const params = new URLSearchParams(window.location.search);
+
+        let scoreA = 0;
+        let scoreB = 0;
+        let scoreC = 0;
+
+        // Hitung skor dari q1 - q7
+        for (let i = 1; i <= 7; i++) {
+            let ans = params.get("q" + i);
+            if (ans === "a") scoreA++;
+            if (ans === "b") scoreB++;
+            if (ans === "c") scoreC++;
+        }
+
+        let result = "";
+        let desc = "";
+
+        // Logika menentukan motor berdasarkan skor tertinggi
+        if (scoreA > scoreB && scoreA > scoreC) {
+            result = "Motor Skuter Matik / Motor Harian Irit";
+            desc = "Berdasarkan jawaban Anda, Anda cenderung membutuhkan motor yang mudah digunakan, irit bahan bakar, serta murah dalam perawatan. Motor matic seperti Honda Beat, Vario, Yamaha Mio, atau motor bebek sederhana sangat cocok untuk kebutuhan Anda.";
+        } 
+        else if (scoreB > scoreA && scoreB > scoreC) {
+            result = "Motor Serbaguna / Komuter Menengah";
+            desc = "Anda membutuhkan motor yang nyaman untuk berbagai kondisi, termasuk perjalanan harian, jarak menengah, dan pemakaian fleksibel. Rekomendasi: Yamaha NMax, Aerox, Honda PCX, Honda CB150, atau Suzuki GSX150.";
+        } 
+        else if (scoreC > scoreA && scoreC > scoreB) {
+            result = "Motor Sport / Naked Bike / Adventure";
+            desc = "Anda cenderung mengutamakan performa, siap dengan perawatan lebih besar, dan memiliki potensi minat modifikasi. Motor seperti Yamaha R15, MT15, Honda CBR150, CB150R, atau bahkan motor trail/adventure cocok untuk Anda.";
+        } 
+        else {
+            // Jika ada skor yang sama kuat
+            result = "Motor Serbaguna (Rekomendasi Seimbang)";
+            desc = "Jawaban Anda menunjukkan kecenderungan yang cukup seimbang antara kemudahan penggunaan, kebutuhan harian, dan performa. Motor tipe komuter atau naked ringan sangat cocok untuk kebutuhan Anda.";
+        }
+
+        document.getElementById("recommendation").textContent = result;
+        document.getElementById("description").textContent = desc;
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

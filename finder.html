@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Motor Finder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container-quiz {
+            max-width: 700px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.07);
+        }
+
+        h2 {
+            font-weight: 700;
+        }
+
+        .question-box {
+            background: #ffffff;
+            padding: 18px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .question-box label {
+            display: block;
+            margin-top: 6px;
+        }
+
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .question-box label {
+            display: block;
+            margin-top: 6px;
+        }
+
+        .submit-btn {
+            padding: 10px 25px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MotoMatch</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="finder.html">Motor Finder</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="history.html">Sejarah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- QUIZ FORM -->
+    <div class="container d-flex justify-content-center">
+        <form class="container-quiz" action="result.html" method="GET" onsubmit="return validateForm()">
+
+            <h2 class="text-center mb-4">Kuis Penentuan Motor yang Sesuai</h2>
+
+            <!-- 1 -->
+            <div class="question-box">
+                <div class="question-title">1. Seberapa mahir Anda dalam mengendarai sepeda motor?</div>
+                <label><input type="radio" name="q1" value="a"> Saya benar-benar baru belajar</label>
+                <label><input type="radio" name="q1" value="b"> Saya cukup paham dasar-dasarnya</label>
+                <label><input type="radio" name="q1" value="c"> Saya sudah cukup mahir</label>
+            </div>
+
+            <!-- 2 -->
+            <div class="question-box">
+                <div class="question-title">2. Biasanya motor akan Anda gunakan untuk keperluan apa?</div>
+                <label><input type="radio" name="q2" value="a"> Kebutuhan harian / jarak dekat</label>
+                <label><input type="radio" name="q2" value="b"> Perjalanan menengah hingga jauh</label>
+                <label><input type="radio" name="q2" value="c"> Aktivitas beragam termasuk hobi</label>
+            </div>
+
+            <!-- 3 -->
+            <div class="question-box">
+                <div class="question-title">3. Bagaimana kondisi lalu lintas di sekitar lingkungan Anda?</div>
+                <label><input type="radio" name="q3" value="a"> Cenderung padat dan sering macet</label>
+                <label><input type="radio" name="q3" value="b"> Normal, tidak terlalu ramai</label>
+                <label><input type="radio" name="q3" value="c"> Jalanan relatif lengang</label>
+            </div>
+
+            <!-- 4 -->
+            <div class="question-box">
+                <div class="question-title">4. Apakah Anda masih merasa awam mengenai motor dan perawatannya?</div>
+                <label><input type="radio" name="q4" value="a"> Masih cukup awam</label>
+                <label><input type="radio" name="q4" value="b"> Sedikit paham</label>
+                <label><input type="radio" name="q4" value="c"> Sudah paham</label>
+            </div>
+
+            <!-- 5 -->
+            <div class="question-box">
+                <div class="question-title">5. Anda lebih mengutamakan motor yang seperti apa?</div>
+                <label><input type="radio" name="q5" value="a"> Irit dan ramah pemakaian</label>
+                <label><input type="radio" name="q5" value="b"> Seimbang antara tenaga dan efisiensi</label>
+                <label><input type="radio" name="q5" value="c"> Memiliki tenaga yang kuat</label>
+            </div>
+
+            <!-- 6 -->
+            <div class="question-box">
+                <div class="question-title">6. Berapa kira-kira kesiapan Anda dalam menanggung biaya servis jika terjadi
+                    kendala?</div>
+                <label><input type="radio" name="q6" value="a"> Ingin biaya servis yang sangat terjangkau</label>
+                <label><input type="radio" name="q6" value="b"> Cukup fleksibel, asal tidak terlalu mahal</label>
+                <label><input type="radio" name="q6" value="c"> Siap dengan biaya servis yang relatif besar</label>
+            </div>
+
+            <!-- 7 -->
+            <div class="question-box">
+                <div class="question-title">7. Apakah Anda memiliki rencana untuk melakukan modifikasi pada motor?</div>
+                <label><input type="radio" name="q7" value="a"> Tidak ada rencana modifikasi</label>
+                <label><input type="radio" name="q7" value="b"> Mungkin beberapa modifikasi kecil</label>
+                <label><input type="radio" name="q7" value="c"> Ya, ingin memodifikasi lebih jauh</label>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary submit-btn">Lihat Hasil</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- VALIDASI FORM -->
+    <script>
+        function validateForm() {
+            for (let i = 1; i <= 7; i++) {
+                const radios = document.getElementsByName("q" + i);
+                let answered = false;
+                for (let r of radios) {
+                    if (r.checked) {
+                        answered = true;
+                        break;
+                    }
+                }
+                if (!answered) {
+                    alert("Pertanyaan nomor " + i + " belum Anda jawab!");
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
